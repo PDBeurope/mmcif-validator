@@ -126,9 +126,9 @@ Each `test_*.cif` file is a small CIF chosen to trigger one or more specific val
 | **test_related_exp_doi_blacklist.cif** | Related-exp DOI blacklist (journal DOI). Expect: **error** on `_pdbx_related_exp_data_set.data_reference`. |
 | **test_related_exp_doi_whitelist_ok.cif** | Related-exp DOI whitelist (SBGrid). Expect: no DOI policy error. |
 | **test_orcid_duplicates_invalid.cif** | Duplicate ORCIDs in `_audit_author`. Expect: **errors** on both `identifier_ORCID` values. |
-| **test_cross_check_linked_shell_low_matches_overall_invalid.cif** | DAOTHER-11119: highest-shell / overall ranges identical for collection and refinement. Expect: **errors** on `_reflns_shell.d_res_low` and on `_refine_ls_shell.d_res_low` / `d_res_high`. |
-| **test_cross_check_linked_shell_low_matches_overall_valid.cif** | DAOTHER-11119 positive case: narrower highest shell. Expect: no shell-vs-overall identical-range errors. |
-| **test_cross_check_linked_refine_shell_lowest_bin_ok.cif** | DAOTHER-11119: lowest refine bin starts at overall low but not overall high. Expect: no identical-range refine-shell error. |
+| **test_cross_check_linked_shell_low_matches_overall_invalid.cif** | Highest-shell / overall ranges identical for collection and refinement. Expect: **errors** on `_reflns_shell.d_res_low` and on `_refine_ls_shell.d_res_low` / `d_res_high`. |
+| **test_cross_check_linked_shell_low_matches_overall_valid.cif** | Narrower highest shell. Expect: no shell-vs-overall identical-range errors. |
+| **test_cross_check_linked_refine_shell_lowest_bin_ok.cif** | Lowest refine bin starts at overall low but not overall high. Expect: no identical-range refine-shell error. |
 | **test_type_checks_pdb_id_and_date.cif** | Invalid `pdb_id`-like value and invalid date format. Expect: type errors for the offending values. |
 | **test_enum_invalid_em_software.cif** | `_em_software.name` value not in the dictionary enumeration (e.g. `phaser_voyager.em_placement`). Expect: enumeration error (once `_pdbx_item_enumeration` is parsed). |
 | **test_asym_id_valid_invalid.cif** | `_atom_site.label_asym_id` / `auth_asym_id` with valid (e.g. `A`) and invalid (e.g. `B:Axp`) values. Expect: asym_id format errors for the invalid values when enforced. |

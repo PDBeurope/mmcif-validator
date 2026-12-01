@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DAOTHER-11119: overall vs highest-shell resolution range linked checks.
+"""Overall vs highest-shell resolution range linked checks.
 
 Run from the repository root:
   python testing/test_shell_vs_overall_resolution.py

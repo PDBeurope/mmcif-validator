@@ -1,4 +1,4 @@
-"""DOI whitelist/blacklist for pdbx_related_exp_data_set (DepUI DAOTHER-9468 / DAOTHER-9600).
+"""DOI whitelist/blacklist for pdbx_related_exp_data_set (DepUI related-exp DOI policy).
 
 Kept as a local copy so the standalone validator does not import DepUI.
 """
