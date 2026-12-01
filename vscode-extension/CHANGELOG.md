@@ -6,9 +6,16 @@ All notable changes to the PDBe mmCIF Validator extension will be documented in 
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-01
+
 ### Added
 
 - **DepUI parity cross-checks**: title length and EM defocus value thresholds; collection date not after today; case-insensitive duplicate `_pdbx_database_related.db_id`; related-experimental DOI whitelist/blacklist policy; ORCID duplicate checks across author/contact categories. New `_validator_rule_value_threshold` family and procedural kinds support these rules.
+- **Shell vs overall resolution**: highest-shell low resolution must not equal overall low resolution (`DAOTHER-11119`); refine-shell linked checks use `also_match` so only the lowest-resolution bin is compared.
+
+### Changed
+
+- **Version bump**: Updated extension/package/docs version references from `0.2.6` to `0.2.7`.
 
 ## [0.2.6] - 2026-11-13
 
