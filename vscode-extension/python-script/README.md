@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/PDBeurope/mmcif-validator/main/img/logo-validator.png" alt="PDBe mmCIF Validator" width="200">
 
-**Version 0.2.6**
+**Version 0.2.7**
 
 A standalone Python script and PyPI package to validate mmCIF/CIF files against the PDBx/mmCIF dictionary or any CIF dictionary.
 
@@ -379,7 +379,8 @@ Families:
 - `_validator_rule_pairwise` — numeric comparison of two items
 - `_validator_rule_date_order` — same-category date/datetime ordering (chronological constraints, currently `pdbx_database_status`)
 - `_validator_rule_uniqueness` — duplicate detection for configured key columns within one category (e.g. `entity.id`). Composite keys use `_validator_rule_uniqueness_key`. Every dictionary category key (`_category_key.name`) is checked the same way; an explicit rule for the same items keeps its own message and is not reported twice. Missing key values (`?` / `.`) are skipped.
-- `_validator_rule_linked` — linked rows are paired by `cross`/`cross2`. Rules may set **`fallback`** to `single_row_if_key_missing`: if the key match finds no row, the target category has exactly one row, and that row’s join key is missing (`?` / `.` / blank / omitted), use the singleton target. Keys that are present and disagree are not joined. Used for `pdbx_diffrn_id` checks (e.g. `_reflns.number_obs` vs `_refine.ls_number_reflns_obs`) when refinement software omits the PDBx id. **`absolute`** `yes` compares absolute values
+- `_validator_rule_value_threshold` — DepUI-style single-field thresholds (length or numeric, optional absolute value). Used for title lengths and EM defocus sanity checks.
+- `_validator_rule_linked` — linked rows are paired by `cross`/`cross2`. Rules may set **`fallback`** to `single_row_if_key_missing`: if the key match finds no row, the target category has exactly one row, and that row’s join key is missing (`?` / `.` / blank / omitted), use the singleton target. Keys that are present and disagree are not joined. Used for `pdbx_diffrn_id` checks (e.g. `_reflns.number_obs` vs `_refine.ls_number_reflns_obs`) when refinement software omits the PDBx id. **`absolute`** `yes` compares absolute values. Optional **`also_source_item` / `also_target_item` / `also_operator`** require a second same-row numeric match before the rule fires (e.g. refine shell low equals overall low **and** shell high equals overall high)
 - `_validator_rule_conditional_required` — rules may include `_validator_rule_skip_category` rows: when any listed category has at least one row, the rule is skipped (e.g. skip legacy `refine.pdbx_starting_model` when `pdbx_initial_refinement_model` is present)
 - `_validator_rule_conditional_regex`
 - `_validator_rule_conditional_enum`
@@ -387,7 +388,7 @@ Families:
 - `_validator_rule_dictionary_enum`
 - `_validator_rule_cross_reference` — `expt` is `all`, `coded` (with `code`), or a list of modes in `_validator_rule_cross_reference_expt`. Optional `_validator_rule_cross_reference_gate` rows limit a rule to source keys whose joined item matches a value. Polymer source checks use `_entity.src_method`: `man` → `entity_src_gen`, `nat` → `entity_src_nat`, `syn` → `pdbx_entity_src_syn`. A missing `src_method` skips that polymer. The matching source category is required even when the category is absent.
 - `_validator_rule_make_mandatory` and `_validator_rule_one_of` — required items when any value is present, including subtype-gated rows
-- `_validator_rule_procedural` — procedural checks selected by `kind`: wavelength vs protocol including empty list, accession format rules, conditional accession/source rules on `pdbx_initial_refinement_model`, sequence predicate warnings on `entity_poly.pdbx_seq_one_letter_code`, atom occupancy totals over 1.0 and occupancy below 0.1, sequence–model residue mismatches. Parameters and messages are in the CIF; the comparison code stays in Python. See extension **CHANGELOG** `[0.1.91]` and `[0.1.97]` for the full list.
+- `_validator_rule_procedural` — procedural checks selected by `kind`: wavelength vs protocol including empty list, accession format rules, conditional accession/source rules on `pdbx_initial_refinement_model`, sequence predicate warnings on `entity_poly.pdbx_seq_one_letter_code`, atom occupancy totals over 1.0 and occupancy below 0.1, sequence–model residue mismatches, collection date not after today, case-insensitive related-accession uniqueness, related-exp DOI whitelist/blacklist policy, and ORCID duplicate checks. Parameters and messages are in the CIF; the comparison code stays in Python. See extension **CHANGELOG** `[0.1.91]` and `[0.1.97]` for the full list.
 
 ### Maintaining cross-check rules
 

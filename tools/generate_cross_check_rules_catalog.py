@@ -161,6 +161,18 @@ def main() -> None:
             ),
         )
 
+    value_threshold = load("cross_checks_value_threshold.json")
+    for rule in value_threshold.get("value_threshold_rules", []):
+        add(
+            "value_threshold",
+            f"{rule.get('category')}.{rule.get('item')}",
+            (
+                f"op={rule.get('operator')}; value={rule.get('value')}; "
+                f"severity={rule.get('severity')}; length={bool(rule.get('length'))}; "
+                f"absolute={bool(rule.get('absolute'))}; msg={rule.get('message')}"
+            ),
+        )
+
     required_if_any = load("cross_checks_required_if_any_present.json")
     for category, spec in required_if_any.get("makeMandatory", {}).items():
         add(

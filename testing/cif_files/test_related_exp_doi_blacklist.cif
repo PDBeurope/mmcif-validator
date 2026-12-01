@@ -1,0 +1,7 @@
+data_test_related_exp_doi_blacklist
+#
+_entry.id TEST_DOI_BLACKLIST
+#
+_pdbx_related_exp_data_set.id 1
+_pdbx_related_exp_data_set.data_reference 10.1038/s41586-020-0000-0
+#

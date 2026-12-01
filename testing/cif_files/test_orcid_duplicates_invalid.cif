@@ -1,0 +1,11 @@
+data_test_orcid_duplicates
+#
+_entry.id TEST_ORCID_DUP
+#
+loop_
+_audit_author.name
+_audit_author.pdbx_ordinal
+_audit_author.identifier_ORCID
+'Smith, A.' 1 0000-0001-2345-6789
+'Jones, B.' 2 0000-0001-2345-6789
+#

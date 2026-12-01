@@ -120,144 +120,155 @@ _validator_rule_linked.fallback
 _validator_rule_linked.break_flag
 _validator_rule_linked.warning
 _validator_rule_linked.absolute
+_validator_rule_linked.also_source_item
+_validator_rule_linked.also_target_item
+_validator_rule_linked.also_operator
 _validator_rule_linked.text
-linked_em_3d_fitting_list_source_name_1 em_3d_fitting_list source_name em_3d_fitting_list type id . exists . yes . .
+linked_em_3d_fitting_list_source_name_1 em_3d_fitting_list source_name em_3d_fitting_list type id . exists . yes . . . . .
 ;Source name must be provided.
 ;
-linked_em_3d_fitting_list_source_name_2 em_3d_fitting_list source_name em_3d_fitting_list accession_code id . exists . yes . .
+linked_em_3d_fitting_list_source_name_2 em_3d_fitting_list source_name em_3d_fitting_list accession_code id . exists . yes . . . . .
 ;Source name must be provided.
 ;
-linked_em_3d_fitting_list_source_name_3 em_3d_fitting_list source_name em_3d_fitting_list details id . exists . yes . .
+linked_em_3d_fitting_list_source_name_3 em_3d_fitting_list source_name em_3d_fitting_list details id . exists . yes . . . . .
 ;Source name must be provided.
 ;
-linked_em_3d_fitting_list_source_name_4 em_3d_fitting_list source_name em_3d_fitting_list chain_id id . exists . yes . .
+linked_em_3d_fitting_list_source_name_4 em_3d_fitting_list source_name em_3d_fitting_list chain_id id . exists . yes . . . . .
 ;Source name must be provided.
 ;
-linked_em_3d_fitting_list_source_name_5 em_3d_fitting_list source_name em_3d_fitting_list chain_residue_range id . exists . yes . .
+linked_em_3d_fitting_list_source_name_5 em_3d_fitting_list source_name em_3d_fitting_list chain_residue_range id . exists . yes . . . . .
 ;Source name must be provided.
 ;
-linked_em_3d_fitting_list_type_1 em_3d_fitting_list type em_3d_fitting_list source_name id . exists . yes . .
+linked_em_3d_fitting_list_type_1 em_3d_fitting_list type em_3d_fitting_list source_name id . exists . yes . . . . .
 ;Type must be provided.
 ;
-linked_em_3d_fitting_list_type_2 em_3d_fitting_list type em_3d_fitting_list accession_code id . exists . yes . .
+linked_em_3d_fitting_list_type_2 em_3d_fitting_list type em_3d_fitting_list accession_code id . exists . yes . . . . .
 ;Type must be provided.
 ;
-linked_em_3d_fitting_list_type_3 em_3d_fitting_list type em_3d_fitting_list details id . exists . yes . .
+linked_em_3d_fitting_list_type_3 em_3d_fitting_list type em_3d_fitting_list details id . exists . yes . . . . .
 ;Type must be provided.
 ;
-linked_em_3d_fitting_list_type_4 em_3d_fitting_list type em_3d_fitting_list chain_id id . exists . yes . .
+linked_em_3d_fitting_list_type_4 em_3d_fitting_list type em_3d_fitting_list chain_id id . exists . yes . . . . .
 ;Type must be provided.
 ;
-linked_em_3d_fitting_list_type_5 em_3d_fitting_list type em_3d_fitting_list chain_residue_range id . exists . yes . .
+linked_em_3d_fitting_list_type_5 em_3d_fitting_list type em_3d_fitting_list chain_residue_range id . exists . yes . . . . .
 ;Type must be provided.
 ;
-linked_em_buffer_component_concentration_1 em_buffer_component concentration em_buffer_component name id . exists . yes . .
+linked_em_buffer_component_concentration_1 em_buffer_component concentration em_buffer_component name id . exists . yes . . . . .
 ;Concentration must be provided when a buffer name is given.
 ;
-linked_em_buffer_component_concentration_2 em_buffer_component concentration em_buffer_component concentration_units id . exists . yes . .
+linked_em_buffer_component_concentration_2 em_buffer_component concentration em_buffer_component concentration_units id . exists . yes . . . . .
 ;Concentration must be provided when buffer concentration units are given.
 ;
-linked_em_buffer_component_concentration_3 em_buffer_component concentration em_buffer_component formula id . exists . yes . .
+linked_em_buffer_component_concentration_3 em_buffer_component concentration em_buffer_component formula id . exists . yes . . . . .
 ;Concentration must be provided when a buffer formula is given.
 ;
-linked_em_buffer_component_concentration_units_1 em_buffer_component concentration_units em_buffer_component name id . exists . yes . .
+linked_em_buffer_component_concentration_units_1 em_buffer_component concentration_units em_buffer_component name id . exists . yes . . . . .
 ;Concentration units must be provided when a buffer name is given.
 ;
-linked_em_buffer_component_concentration_units_2 em_buffer_component concentration_units em_buffer_component concentration id . exists . yes . .
+linked_em_buffer_component_concentration_units_2 em_buffer_component concentration_units em_buffer_component concentration id . exists . yes . . . . .
 ;Concentration units must be provided when a buffer concentration is given.
 ;
-linked_em_buffer_component_concentration_units_3 em_buffer_component concentration_units em_buffer_component formula id . exists . yes . .
+linked_em_buffer_component_concentration_units_3 em_buffer_component concentration_units em_buffer_component formula id . exists . yes . . . . .
 ;Concentration units must be provided when a buffer formula is given.
 ;
-linked_em_buffer_component_name_1 em_buffer_component name em_buffer_component concentration id . exists . yes . .
+linked_em_buffer_component_name_1 em_buffer_component name em_buffer_component concentration id . exists . yes . . . . .
 ;Name must be provided when a buffer concentration is given.
 ;
-linked_em_buffer_component_name_2 em_buffer_component name em_buffer_component concentration_units id . exists . yes . .
+linked_em_buffer_component_name_2 em_buffer_component name em_buffer_component concentration_units id . exists . yes . . . . .
 ;Name must be provided when buffer concentration units are given.
 ;
-linked_em_buffer_component_name_3 em_buffer_component name em_buffer_component formula id . exists . yes . .
+linked_em_buffer_component_name_3 em_buffer_component name em_buffer_component formula id . exists . yes . . . . .
 ;Name must be provided when a buffer formula is given.
 ;
-linked_em_entity_assembly_molwt_experimental_flag_1 em_entity_assembly_molwt experimental_flag em_entity_assembly_molwt value id . exists . yes . .
+linked_em_entity_assembly_molwt_experimental_flag_1 em_entity_assembly_molwt experimental_flag em_entity_assembly_molwt value id . exists . yes . . . . .
 ;Molecular weight value must be provided when related fields are present.
 ;
-linked_em_entity_assembly_molwt_experimental_flag_2 em_entity_assembly_molwt experimental_flag em_entity_assembly_molwt units id . exists . yes . .
+linked_em_entity_assembly_molwt_experimental_flag_2 em_entity_assembly_molwt experimental_flag em_entity_assembly_molwt units id . exists . yes . . . . .
 ;Experimental flag must be provided when molecular weight units are given.
 ;
-linked_em_entity_assembly_molwt_units_1 em_entity_assembly_molwt units em_entity_assembly_molwt value id . exists . yes . .
+linked_em_entity_assembly_molwt_units_1 em_entity_assembly_molwt units em_entity_assembly_molwt value id . exists . yes . . . . .
 ;Molecular weight units must be provided when molecular weight value is given.
 ;
-linked_em_entity_assembly_molwt_value_1 em_entity_assembly_molwt value em_entity_assembly_molwt units id . exists . yes . .
+linked_em_entity_assembly_molwt_value_1 em_entity_assembly_molwt value em_entity_assembly_molwt units id . exists . yes . . . . .
 ;Molecular weight value must be provided when molecular weight units are given.
 ;
-linked_em_imaging_calibrated_defocus_max_1 em_imaging calibrated_defocus_max em_imaging calibrated_defocus_min id . < . . . yes
+linked_em_imaging_calibrated_defocus_max_1 em_imaging calibrated_defocus_max em_imaging calibrated_defocus_min id . < . . . yes . . .
 ;Absolute minimum calibrated defocus is greater than absolute maximum calibrated defocus.
 ;
-linked_em_imaging_calibrated_defocus_min_1 em_imaging calibrated_defocus_min em_imaging calibrated_defocus_max id . > . . . yes
+linked_em_imaging_calibrated_defocus_min_1 em_imaging calibrated_defocus_min em_imaging calibrated_defocus_max id . > . . . yes . . .
 ;Absolute minimum calibrated defocus is greater than absolute maximum calibrated defocus.
 ;
-linked_em_imaging_nominal_defocus_max_1 em_imaging nominal_defocus_max em_imaging nominal_defocus_min id . < . . . yes
+linked_em_imaging_nominal_defocus_max_1 em_imaging nominal_defocus_max em_imaging nominal_defocus_min id . < . . . yes . . .
 ;Absolute minimum nominal defocus is greater than absolute maximum nominal defocus.
 ;
-linked_em_imaging_nominal_defocus_min_1 em_imaging nominal_defocus_min em_imaging nominal_defocus_max id . > . . . yes
+linked_em_imaging_nominal_defocus_min_1 em_imaging nominal_defocus_min em_imaging nominal_defocus_max id . > . . . yes . . .
 ;Absolute minimum nominal defocus is greater than absolute maximum nominal defocus.
 ;
-linked_em_sample_support_grid_type_1 em_sample_support grid_type em_support_film material id sample_support_id exists . yes . .
+linked_em_sample_support_grid_type_1 em_sample_support grid_type em_support_film material id sample_support_id exists . yes . . . . .
 ;Grid information must be provided when support film information is present.
 ;
-linked_em_sample_support_grid_type_2 em_sample_support grid_type em_support_film topology id sample_support_id exists . yes . .
+linked_em_sample_support_grid_type_2 em_sample_support grid_type em_support_film topology id sample_support_id exists . yes . . . . .
 ;Grid information must be provided when support film information is present.
 ;
-linked_em_sample_support_grid_type_3 em_sample_support grid_type em_support_film thickness id sample_support_id exists . yes . .
+linked_em_sample_support_grid_type_3 em_sample_support grid_type em_support_film thickness id sample_support_id exists . yes . . . . .
 ;Grid information must be provided when support film information is present.
 ;
-linked_em_sample_support_grid_type_4 em_sample_support grid_type em_grid_pretreatment atmosphere id sample_support_id exists . yes . .
+linked_em_sample_support_grid_type_4 em_sample_support grid_type em_grid_pretreatment atmosphere id sample_support_id exists . yes . . . . .
 ;Grid information must be provided when grid pretreatment information is present.
 ;
-linked_em_sample_support_grid_type_5 em_sample_support grid_type em_grid_pretreatment pressure id sample_support_id exists . yes . .
+linked_em_sample_support_grid_type_5 em_sample_support grid_type em_grid_pretreatment pressure id sample_support_id exists . yes . . . . .
 ;Grid information must be provided when grid pretreatment information is present.
 ;
-linked_em_sample_support_grid_type_6 em_sample_support grid_type em_grid_pretreatment time id sample_support_id exists . yes . .
+linked_em_sample_support_grid_type_6 em_sample_support grid_type em_grid_pretreatment time id sample_support_id exists . yes . . . . .
 ;Grid information must be provided when grid pretreatment information is present.
 ;
-linked_em_sample_support_grid_type_7 em_sample_support grid_type em_grid_pretreatment type id sample_support_id exists . yes . .
+linked_em_sample_support_grid_type_7 em_sample_support grid_type em_grid_pretreatment type id sample_support_id exists . yes . . . . .
 ;Grid information must be provided when grid pretreatment information is present.
 ;
-linked_refine_ls_r_factor_r_work_1 refine ls_R_factor_R_work refine ls_R_factor_R_free pdbx_diffrn_id . > single_row_if_key_missing . yes .
+linked_refine_ls_r_factor_r_work_1 refine ls_R_factor_R_work refine ls_R_factor_R_free pdbx_diffrn_id . > single_row_if_key_missing . yes . . . .
 ;R_work is higher than R_free [{item2CrossValue}]
 ;
-linked_refine_ls_d_res_high_1 refine ls_d_res_high reflns d_resolution_high pdbx_diffrn_id . < single_row_if_key_missing . . .
+linked_refine_ls_d_res_high_1 refine ls_d_res_high reflns d_resolution_high pdbx_diffrn_id . < single_row_if_key_missing . . . . . .
 ;Refined high-resolution limit is higher than collected data high-resolution limit [{item2CrossValue}]
 ;
-linked_refine_ls_d_res_high_2 refine ls_d_res_high refine ls_d_res_low pdbx_diffrn_id . > single_row_if_key_missing . . .
+linked_refine_ls_d_res_high_2 refine ls_d_res_high refine ls_d_res_low pdbx_diffrn_id . > single_row_if_key_missing . . . . . .
 ;Refined high-resolution limit is lower than refined low-resolution limit [{item2CrossValue}]
 ;
-linked_refine_ls_d_res_low_1 refine ls_d_res_low reflns d_resolution_low pdbx_diffrn_id . > single_row_if_key_missing . . .
+linked_refine_ls_d_res_low_1 refine ls_d_res_low reflns d_resolution_low pdbx_diffrn_id . > single_row_if_key_missing . . . . . .
 ;Refined low-resolution limit is lower than collected data low-resolution limit [{item2CrossValue}]
 ;
-linked_refine_ls_d_res_low_2 refine ls_d_res_low refine ls_d_res_high pdbx_refine_id . < . . . .
+linked_refine_ls_d_res_low_2 refine ls_d_res_low refine ls_d_res_high pdbx_refine_id . < . . . . . . .
 ;Refined low-resolution limit is higher than refined high-resolution limit [{item2CrossValue}]
 ;
-linked_refine_ls_shell_d_res_high_1 refine_ls_shell d_res_high refine ls_d_res_high pdbx_refine_id . < . . . .
+linked_refine_ls_shell_d_res_high_1 refine_ls_shell d_res_high refine ls_d_res_high pdbx_refine_id . < . . . . . . .
 ;Shell high-resolution limit is higher than overall refined high-resolution limit [{item2CrossValue}]
 ;
-linked_refine_ls_shell_d_res_low_1 refine_ls_shell d_res_low refine ls_d_res_low pdbx_refine_id . > . . . .
+linked_refine_ls_shell_d_res_low_1 refine_ls_shell d_res_low refine ls_d_res_low pdbx_refine_id . > . . . . . . .
 ;Shell low-resolution limit is lower than overall refined low-resolution limit [{item2CrossValue}]
 ;
-linked_reflns_d_resolution_high_1 reflns d_resolution_high refine ls_d_res_high pdbx_diffrn_id . > single_row_if_key_missing . . .
+linked_reflns_d_resolution_high_1 reflns d_resolution_high refine ls_d_res_high pdbx_diffrn_id . > single_row_if_key_missing . . . . . .
 ;Collected data high-resolution limit is lower than high-resolution limit used in refinement [{item2CrossValue}]
 ;
-linked_reflns_d_resolution_low_1 reflns d_resolution_low refine ls_d_res_low pdbx_diffrn_id . < single_row_if_key_missing . . .
+linked_reflns_d_resolution_low_1 reflns d_resolution_low refine ls_d_res_low pdbx_diffrn_id . < single_row_if_key_missing . . . . . .
 ;Collected data low-resolution limit is higher than low-resolution limit used in refinement [{item2CrossValue}]
 ;
-linked_reflns_number_all_1 reflns number_all refine ls_number_reflns_obs pdbx_diffrn_id . < single_row_if_key_missing . . .
+linked_reflns_number_all_1 reflns number_all refine ls_number_reflns_obs pdbx_diffrn_id . < single_row_if_key_missing . . . . . .
 ;Total collected reflections is lower than total reflections used in refinement [{item2CrossValue}]
 ;
-linked_reflns_number_obs_1 reflns number_obs refine ls_number_reflns_obs pdbx_diffrn_id . < single_row_if_key_missing . . .
+linked_reflns_number_obs_1 reflns number_obs refine ls_number_reflns_obs pdbx_diffrn_id . < single_row_if_key_missing . . . . . .
 ;Observed reflections is lower than total reflections used in refinement [{item2CrossValue}]
 ;
-linked_reflns_shell_d_res_high_1 reflns_shell d_res_high reflns d_resolution_high pdbx_diffrn_id . < single_row_if_key_missing . . .
+linked_reflns_shell_d_res_high_1 reflns_shell d_res_high reflns d_resolution_high pdbx_diffrn_id . < single_row_if_key_missing . . . . . .
 ;Shell high-resolution limit is higher than overall collected data high-resolution limit [{item2CrossValue}]
+;
+linked_reflns_shell_d_res_low_1 reflns_shell d_res_low reflns d_resolution_low pdbx_diffrn_id . == single_row_if_key_missing . . . . . .
+;
+Highest resolution shell low limit matches the overall data collection low limit [{item2CrossValue}]. The shell range should be narrower than the overall range.
+;
+linked_refine_ls_shell_d_res_low_2 refine_ls_shell d_res_low refine ls_d_res_low pdbx_refine_id . == . . . . d_res_high ls_d_res_high ==
+;
+Shell resolution range matches the overall refined resolution range [{item2CrossValue}]. The highest-resolution shell should be narrower than the overall range.
 ;
 #
 loop_
@@ -843,6 +854,22 @@ atom_site_vs_entity_poly_seq sequence_model_mismatch . . . . hard .
 ;
 . . . . . .
 entity_poly_pdbx_seq_one_letter_code_poly_ala sequence_predicate_warning entity_poly pdbx_seq_one_letter_code . . . . . . . . . . . .
+diffrn_detector_collection_date date_not_after_today diffrn_detector pdbx_collection_date . . soft
+;Data collection date cannot be greater than today.
+;
+. . . . . . . .
+pdbx_database_related_db_id_ci_unique case_insensitive_item_uniqueness pdbx_database_related db_id . . hard
+;Duplicate Accession ID values are not allowed.
+;
+. . . . . . . .
+pdbx_related_exp_data_set_doi related_exp_doi_policy pdbx_related_exp_data_set data_reference . . hard
+;The DOI should start with "10" and follow the proper format (e.g., 10.15785/SBGRID/xxxx), directing to the raw experimental data resource (not the publication DOI).
+;
+. . . . . . . .
+orcid_duplicates orcid_duplicates . . . . hard
+;Duplicate ORCIDs, please correct.
+;
+. . . . . . . .
 #
 loop_
 _validator_rule_procedural_branch.rule_id
@@ -947,5 +974,77 @@ atom_site_occupancy over_one 1 hard
 ;
 atom_site_occupancy below 0.1 soft
 ;Chain [{chain}] residue [{residue}] [{comp}] atom [{atom}] in model [{model}] has occupancy [{occupancy}] (below 0.1).
+;
+#
+loop_
+_validator_rule_value_threshold.id
+_validator_rule_value_threshold.category
+_validator_rule_value_threshold.item
+_validator_rule_value_threshold.operator
+_validator_rule_value_threshold.value
+_validator_rule_value_threshold.severity
+_validator_rule_value_threshold.length
+_validator_rule_value_threshold.absolute
+_validator_rule_value_threshold.break_flag
+_validator_rule_value_threshold.message
+value_struct_title_len_lt_20 struct title < 20 soft yes . .
+;Please provide a more descriptive title.
+;
+value_struct_title_len_lt_10 struct title < 10 hard yes . .
+;Please provide a more descriptive title.
+;
+value_struct_title_len_gt_200 struct title > 200 soft yes . .
+;The entry title is too long, please provide a shorter title.
+;
+value_struct_title_len_gt_300 struct title > 300 hard yes . yes
+;The entry title is too long, please provide a shorter title.
+;
+value_em_admin_title_len_lt_20 em_admin title < 20 soft yes . .
+;Please provide a more descriptive title.
+;
+value_em_admin_title_len_lt_10 em_admin title < 10 hard yes . .
+;Please provide a more descriptive title.
+;
+value_citation_title_len_lt_20 citation title < 20 soft yes . .
+;Please provide a more descriptive title.
+;
+value_citation_title_len_lt_10 citation title < 10 hard yes . .
+;Please provide a more descriptive title.
+;
+value_em_imaging_nominal_defocus_min_lt_0 em_imaging nominal_defocus_min < 0 hard . . .
+;Negative defocus values are not allowed. If you have used over-focus, please contact wwPDB staff via the communication tool to update this value during annotation.
+;
+value_em_imaging_nominal_defocus_min_abs_lt_200 em_imaging nominal_defocus_min < 200 soft . yes .
+;The defocus value should be provided in nm.
+;
+value_em_imaging_nominal_defocus_min_abs_gt_10000 em_imaging nominal_defocus_min > 10000 soft . yes .
+;The defocus value should be provided in nm.
+;
+value_em_imaging_nominal_defocus_max_lt_0 em_imaging nominal_defocus_max < 0 hard . . .
+;Negative defocus values are not allowed. If you have used over-focus, please contact wwPDB staff via the communication tool to update this value during annotation.
+;
+value_em_imaging_nominal_defocus_max_abs_lt_200 em_imaging nominal_defocus_max < 200 soft . yes .
+;The defocus value should be provided in nm.
+;
+value_em_imaging_nominal_defocus_max_abs_gt_10000 em_imaging nominal_defocus_max > 10000 soft . yes .
+;The defocus value should be provided in nm.
+;
+value_em_imaging_calibrated_defocus_min_lt_0 em_imaging calibrated_defocus_min < 0 hard . . .
+;Negative defocus values are not allowed. If you have used over-focus, please contact wwPDB staff via the communication tool to update this value during annotation.
+;
+value_em_imaging_calibrated_defocus_min_abs_lt_200 em_imaging calibrated_defocus_min < 200 soft . yes .
+;The defocus value should be provided in nm.
+;
+value_em_imaging_calibrated_defocus_min_abs_gt_10000 em_imaging calibrated_defocus_min > 10000 soft . yes .
+;The defocus value should be provided in nm.
+;
+value_em_imaging_calibrated_defocus_max_lt_0 em_imaging calibrated_defocus_max < 0 hard . . .
+;Negative defocus values are not allowed. If you have used over-focus, please contact wwPDB staff via the communication tool to update this value during annotation.
+;
+value_em_imaging_calibrated_defocus_max_abs_lt_200 em_imaging calibrated_defocus_max < 200 soft . yes .
+;The defocus value should be provided in nm.
+;
+value_em_imaging_calibrated_defocus_max_abs_gt_10000 em_imaging calibrated_defocus_max > 10000 soft . yes .
+;The defocus value should be provided in nm.
 ;
 #

@@ -16,6 +16,7 @@ RULE_FILENAMES = (
     "cross_checks_pairwise_comparison.json",
     "cross_checks_pairwise_date_order.json",
     "cross_checks_uniqueness.json",
+    "cross_checks_value_threshold.json",
     "cross_checks_linked_presence_and_comparison.json",
     "cross_checks_conditional_required.json",
     "cross_checks_conditional_regex.json",
@@ -37,10 +38,14 @@ COLUMNS = {
     ),
     "validator_rule_uniqueness": ("id", "category", "severity", "message"),
     "validator_rule_uniqueness_key": ("rule_id", "ordinal", "item"),
+    "validator_rule_value_threshold": (
+        "id", "category", "item", "operator", "value", "severity",
+        "length", "absolute", "break_flag", "message",
+    ),
     "validator_rule_linked": (
         "id", "source_category", "source_item", "target_category", "target_item",
         "cross", "cross2", "operator", "fallback", "break_flag", "warning",
-        "absolute", "text",
+        "absolute", "also_source_item", "also_target_item", "also_operator", "text",
     ),
     "validator_rule_conditional_required": (
         "id", "category", "error", "error_text", "warning_text",
@@ -98,6 +103,10 @@ _PROCEDURAL_KINDS = {
     "atom_site_occupancy",
     "sequence_model_mismatch",
     "sequence_predicate_warning",
+    "date_not_after_today",
+    "case_insensitive_item_uniqueness",
+    "related_exp_doi_policy",
+    "orcid_duplicates",
 }
 
 _MISSING = {".", "?"}
@@ -187,6 +196,7 @@ def _documents_from_tables(tables: Dict[str, List[dict]], cif_path: Path) -> Dic
         "cross_checks_pairwise_comparison.json": ctx.pairwise(),
         "cross_checks_pairwise_date_order.json": ctx.date_order(),
         "cross_checks_uniqueness.json": ctx.uniqueness(),
+        "cross_checks_value_threshold.json": ctx.value_threshold(),
         "cross_checks_linked_presence_and_comparison.json": ctx.linked(),
         "cross_checks_conditional_required.json": ctx.conditional_required(),
         "cross_checks_conditional_regex.json": ctx.conditional_regex(),
@@ -306,15 +316,47 @@ class _Index:
         self._reject_orphan_keys("validator_rule_uniqueness_key", keys)
         return {"uniqueness_rules": rules}
 
+    def value_threshold(self) -> dict:
+        rules = []
+        for row in self.tables["validator_rule_value_threshold"]:
+            rules.append({
+                "id": row["id"],
+                "category": row["category"],
+                "item": row["item"],
+                "operator": row["operator"],
+                "value": row["value"],
+                "severity": row["severity"],
+                "length": _optional_bool(row["length"], self.path, "validator_rule_value_threshold.length") or False,
+                "absolute": _optional_bool(row["absolute"], self.path, "validator_rule_value_threshold.absolute") or False,
+                "break": _optional_bool(row["break_flag"], self.path, "validator_rule_value_threshold.break_flag") or False,
+                "message": row["message"],
+            })
+        return {"value_threshold_rules": rules}
+
     def linked(self) -> dict:
         grouped: Dict[str, List[dict]] = {}
         order = (
-            "absolute", "break", "cat", "cross", "cross2", "fallback", "item",
-            "operator", "text", "warning",
+            "absolute", "also_match", "break", "cat", "cross", "cross2", "fallback",
+            "item", "operator", "text", "warning",
         )
         for row in self.tables["validator_rule_linked"]:
+            also_source = row["also_source_item"]
+            also_target = row["also_target_item"]
+            also_operator = row["also_operator"]
+            also_match = None
+            if also_source != "." or also_target != "." or also_operator != ".":
+                if also_source == "." or also_target == ".":
+                    raise CrossCheckRulesError(
+                        f"{self.path}: linked rule {row['id']} has incomplete also_match columns"
+                    )
+                also_match = {
+                    "item": also_source,
+                    "other_item": also_target,
+                    "operator": "==" if also_operator == "." else also_operator,
+                }
             values = {
                 "absolute": _optional_bool(row["absolute"], self.path, "validator_rule_linked.absolute"),
+                "also_match": also_match,
                 "break": _optional_bool(row["break_flag"], self.path, "validator_rule_linked.break_flag"),
                 "cat": row["target_category"],
                 "cross": row["cross"],
@@ -722,6 +764,26 @@ class _Index:
                 "item": _present(row["item"], "item"),
                 "over_one": self._limit(limits, rule_id, "over_one"),
                 "below": self._limit(limits, rule_id, "below"),
+            }
+        if kind in (
+            "date_not_after_today",
+            "case_insensitive_item_uniqueness",
+            "related_exp_doi_policy",
+        ):
+            return {
+                "kind": kind,
+                "id": rule_id,
+                "category": _present(row["category"], "category"),
+                "item": _present(row["item"], "item"),
+                "severity": _present(row["severity"], "severity"),
+                "message": _present(row["message"], "message"),
+            }
+        if kind == "orcid_duplicates":
+            return {
+                "kind": kind,
+                "id": rule_id,
+                "severity": _present(row["severity"], "severity"),
+                "message": _present(row["message"], "message"),
             }
         return {
             "kind": kind,

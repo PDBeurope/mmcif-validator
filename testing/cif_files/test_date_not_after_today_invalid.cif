@@ -1,0 +1,7 @@
+data_test_collection_date_future
+#
+_entry.id TEST_DATE_FUTURE
+#
+_diffrn_detector.diffrn_id 1
+_diffrn_detector.pdbx_collection_date 2099-01-01
+#

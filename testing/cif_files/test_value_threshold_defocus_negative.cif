@@ -1,0 +1,8 @@
+data_test_defocus_negative
+#
+_entry.id TEST_DEFOCUS_NEG
+#
+_em_imaging.id 1
+_em_imaging.nominal_defocus_min -500
+_em_imaging.nominal_defocus_max 1000
+#
