@@ -1,0 +1,11 @@
+data_test_related_accession_dup
+#
+_entry.id TEST_RELATED_DUP
+#
+loop_
+_pdbx_database_related.db_name
+_pdbx_database_related.db_id
+_pdbx_database_related.content_type
+PDB pdb_00001abc 'associated PDB entry'
+PDB PDB_00001ABC 'related EM volume'
+#

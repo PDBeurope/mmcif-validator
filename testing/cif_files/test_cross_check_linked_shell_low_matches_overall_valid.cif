@@ -1,0 +1,26 @@
+data_test_shell_low_matches_overall_valid
+#
+_entry.id TEST_SHELL_LOW_OK
+#
+_diffrn.id 1
+#
+_reflns.pdbx_ordinal 1
+_reflns.pdbx_diffrn_id 1
+_reflns.d_resolution_low 39.32
+_reflns.d_resolution_high 2.6
+#
+_reflns_shell.pdbx_ordinal 1
+_reflns_shell.pdbx_diffrn_id 1
+_reflns_shell.d_res_low 2.8
+_reflns_shell.d_res_high 2.6
+#
+_refine.entry_id TEST_SHELL_LOW_OK
+_refine.pdbx_refine_id 'X-RAY DIFFRACTION'
+_refine.pdbx_diffrn_id 1
+_refine.ls_d_res_low 39.32
+_refine.ls_d_res_high 2.60
+#
+_refine_ls_shell.pdbx_refine_id 'X-RAY DIFFRACTION'
+_refine_ls_shell.d_res_low 2.80
+_refine_ls_shell.d_res_high 2.60
+#

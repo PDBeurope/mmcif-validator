@@ -11,6 +11,7 @@ supply their own messages and are not reported a second time.
 
 from __future__ import annotations
 
+import datetime
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -19,6 +20,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from mmcif_types import ItemValue, ValidationError
 from rules.cross_check_cif import load_rule_file
 from rules.operators import compare_numeric
+from rules.related_exp_doi import RELATED_EXP_DOI_MESSAGE, classify_related_exp_doi
 from rules.utils import MISSING_VALUES, item_name_for_category, item_value_to_number, mmcif_datetime_tuple
 
 LINKED_FALLBACK_SINGLE_ROW = "single_row_if_key_missing"
@@ -554,25 +556,55 @@ class ImportedCrossChecksRuleGroup:
                         source_present = self._is_present(source_iv)
                         any_target_present = any(self._is_present(row.get(target_item)) for row in matching_targets)
                         failed = any_target_present and not source_present
+                        failing_targets = matching_targets if failed else []
                     elif op in {"<", ">", "<=", ">=", "==", "!="}:
                         left_num = item_value_to_number(source_iv) if source_iv else None
                         if left_num is None:
                             continue
                         if use_abs:
                             left_num = abs(left_num)
-                        target_nums: List[float] = []
+                        failing_targets = []
                         for row in matching_targets:
                             right_iv = row.get(target_item)
                             right_num = item_value_to_number(right_iv) if right_iv else None
                             if right_num is None:
                                 continue
-                            target_nums.append(abs(right_num) if use_abs else right_num)
-                        if not target_nums:
-                            continue
-                        # Imported operator semantics represent the violation condition.
-                        failed = any(compare_numeric(left_num, op, rn) for rn in target_nums)
+                            if use_abs:
+                                right_num = abs(right_num)
+                            # Imported operator semantics represent the violation condition.
+                            if compare_numeric(left_num, op, right_num):
+                                failing_targets.append(row)
+                        failed = bool(failing_targets)
                     else:
                         continue
+
+                    also_match = rule.get("also_match")
+                    if failed and isinstance(also_match, dict):
+                        also_source_item = item_name_for_category(
+                            source_cat, str(also_match.get("item", "")).strip()
+                        )
+                        also_target_item = item_name_for_category(
+                            target_cat, str(also_match.get("other_item", "")).strip()
+                        )
+                        also_op = str(also_match.get("operator", "==")).strip() or "=="
+                        also_left_iv = source_row.get(also_source_item)
+                        also_left_num = item_value_to_number(also_left_iv) if also_left_iv else None
+                        if also_left_num is None:
+                            failed = False
+                            failing_targets = []
+                        else:
+                            also_failing = []
+                            for row in failing_targets:
+                                also_right_iv = row.get(also_target_item)
+                                also_right_num = (
+                                    item_value_to_number(also_right_iv) if also_right_iv else None
+                                )
+                                if also_right_num is None:
+                                    continue
+                                if compare_numeric(also_left_num, also_op, also_right_num):
+                                    also_failing.append(row)
+                            failing_targets = also_failing
+                            failed = bool(failing_targets)
 
                     if failed:
                         if source_iv is not None:
@@ -593,6 +625,22 @@ class ImportedCrossChecksRuleGroup:
                                 column=col,
                             )
                         )
+                        # When also_match fires, highlight the paired source field too.
+                        if isinstance(also_match, dict):
+                            also_source_item = item_name_for_category(
+                                source_cat, str(also_match.get("item", "")).strip()
+                            )
+                            also_iv = source_row.get(also_source_item)
+                            if also_iv is not None:
+                                errors.append(
+                                    ValidationError(
+                                        line=also_iv.line_num,
+                                        item=also_source_item,
+                                        message=text_resolved,
+                                        severity=severity,  # type: ignore[arg-type]
+                                        column=also_iv.global_column_index,
+                                    )
+                                )
                         if should_break:
                             broke = True
                             break
@@ -1955,6 +2003,296 @@ class ImportedCrossChecksRuleGroup:
                 continue
             errors.extend(self._run_sequence_model_mismatch(mmcif, rows_cache, check))
 
+        for check in checks:
+            if not isinstance(check, dict):
+                continue
+            kind = str(check.get("kind", "")).strip().lower()
+            if kind == "date_not_after_today":
+                errors.extend(self._run_date_not_after_today(mmcif, rows_cache, check))
+            elif kind == "case_insensitive_item_uniqueness":
+                errors.extend(self._run_case_insensitive_item_uniqueness(mmcif, rows_cache, check))
+            elif kind == "related_exp_doi_policy":
+                errors.extend(self._run_related_exp_doi_policy(mmcif, rows_cache, check))
+            elif kind == "orcid_duplicates":
+                errors.extend(self._run_orcid_duplicates(mmcif, rows_cache, check))
+
+        return errors
+
+    def _run_value_threshold(
+        self,
+        mmcif,
+        rows_cache: Dict[str, List[Dict[str, ItemValue]]],
+    ) -> List[ValidationError]:
+        data = self._load_rules("cross_checks_value_threshold.json")
+        rules = data.get("value_threshold_rules", []) if isinstance(data, dict) else []
+        errors: List[ValidationError] = []
+        if not isinstance(rules, list):
+            return errors
+
+        # Group by category.item so break can stop later thresholds for that field.
+        grouped: Dict[Tuple[str, str], List[dict]] = defaultdict(list)
+        for rule in rules:
+            if not isinstance(rule, dict):
+                continue
+            category = str(rule.get("category", "")).strip()
+            item_short = str(rule.get("item", "")).strip()
+            if category and item_short:
+                grouped[(category, item_short)].append(rule)
+
+        for (category, item_short), cat_rules in grouped.items():
+            item = item_name_for_category(category, item_short)
+            rows = rows_cache.setdefault(category, mmcif.get_category_rows(category))
+            if not rows:
+                continue
+            for row in rows:
+                iv = row.get(item)
+                if not self._is_present(iv):
+                    continue
+                raw = iv.value.strip()
+                for rule in cat_rules:
+                    op = str(rule.get("operator", "")).strip()
+                    threshold = str(rule.get("value", "")).strip()
+                    use_length = bool(rule.get("length"))
+                    use_abs = bool(rule.get("absolute"))
+                    should_break = bool(rule.get("break"))
+                    severity = self._severity_from_flag(str(rule.get("severity", "hard")))
+                    message = self._render_message_template(
+                        str(rule.get("message", "")).strip() or "Value check failed."
+                    )
+                    try:
+                        left = float(len(raw) if use_length else raw)
+                        right = float(threshold)
+                    except (TypeError, ValueError):
+                        continue
+                    if use_abs and not use_length:
+                        left = abs(left)
+                    if not compare_numeric(left, op, right):
+                        continue
+                    errors.append(
+                        ValidationError(
+                            line=iv.line_num,
+                            item=item,
+                            message=message,
+                            severity=severity,  # type: ignore[arg-type]
+                            column=iv.global_column_index,
+                        )
+                    )
+                    if should_break:
+                        break
+        return errors
+
+    def _run_date_not_after_today(
+        self,
+        mmcif,
+        rows_cache: Dict[str, List[Dict[str, ItemValue]]],
+        check: dict,
+    ) -> List[ValidationError]:
+        category = str(check.get("category", "")).strip()
+        item_short = str(check.get("item", "")).strip()
+        if not category or not item_short:
+            return []
+        item = item_name_for_category(category, item_short)
+        rows = rows_cache.setdefault(category, mmcif.get_category_rows(category))
+        if not rows:
+            return []
+        severity = self._severity_from_flag(str(check.get("severity", "soft")))
+        message = self._render_message_template(
+            str(check.get("message", "")).strip() or "Date cannot be greater than today."
+        )
+        today = datetime.date.today()
+        today_tuple = (today.year, today.month, today.day, 23, 59)
+        errors: List[ValidationError] = []
+        for row in rows:
+            iv = row.get(item)
+            if not self._is_present(iv):
+                continue
+            parsed = mmcif_datetime_tuple(iv.value)
+            if parsed is None:
+                continue
+            if parsed <= today_tuple:
+                continue
+            errors.append(
+                ValidationError(
+                    line=iv.line_num,
+                    item=item,
+                    message=message,
+                    severity=severity,  # type: ignore[arg-type]
+                    column=iv.global_column_index,
+                )
+            )
+        return errors
+
+    def _run_case_insensitive_item_uniqueness(
+        self,
+        mmcif,
+        rows_cache: Dict[str, List[Dict[str, ItemValue]]],
+        check: dict,
+    ) -> List[ValidationError]:
+        category = str(check.get("category", "")).strip()
+        item_short = str(check.get("item", "")).strip()
+        if not category or not item_short:
+            return []
+        item = item_name_for_category(category, item_short)
+        rows = rows_cache.setdefault(category, mmcif.get_category_rows(category))
+        if len(rows) < 2:
+            return []
+        severity = self._severity_from_flag(str(check.get("severity", "hard")))
+        message = self._render_message_template(
+            str(check.get("message", "")).strip() or "Duplicate values are not allowed."
+        )
+        buckets: Dict[str, List[ItemValue]] = defaultdict(list)
+        for row in rows:
+            iv = row.get(item)
+            if not self._is_present(iv):
+                continue
+            buckets[iv.value.strip().upper()].append(iv)
+        errors: List[ValidationError] = []
+        for group in buckets.values():
+            if len(group) < 2:
+                continue
+            for iv in group:
+                errors.append(
+                    ValidationError(
+                        line=iv.line_num,
+                        item=item,
+                        message=message,
+                        severity=severity,  # type: ignore[arg-type]
+                        column=iv.global_column_index,
+                    )
+                )
+        return errors
+
+    def _run_related_exp_doi_policy(
+        self,
+        mmcif,
+        rows_cache: Dict[str, List[Dict[str, ItemValue]]],
+        check: dict,
+    ) -> List[ValidationError]:
+        category = str(check.get("category", "")).strip() or "pdbx_related_exp_data_set"
+        item_short = str(check.get("item", "")).strip() or "data_reference"
+        item = item_name_for_category(category, item_short)
+        rows = rows_cache.setdefault(category, mmcif.get_category_rows(category))
+        if not rows:
+            return []
+        message = self._render_message_template(
+            str(check.get("message", "")).strip() or RELATED_EXP_DOI_MESSAGE
+        )
+        errors: List[ValidationError] = []
+        for row in rows:
+            iv = row.get(item)
+            if not self._is_present(iv):
+                continue
+            severity_token, _resource = classify_related_exp_doi(iv.value)
+            if severity_token == "empty" or severity_token == "ok":
+                continue
+            severity = "error" if severity_token == "error" else "warning"
+            errors.append(
+                ValidationError(
+                    line=iv.line_num,
+                    item=item,
+                    message=message,
+                    severity=severity,  # type: ignore[arg-type]
+                    column=iv.global_column_index,
+                )
+            )
+        return errors
+
+    def _run_orcid_duplicates(
+        self,
+        mmcif,
+        rows_cache: Dict[str, List[Dict[str, ItemValue]]],
+        check: dict,
+    ) -> List[ValidationError]:
+        message = self._render_message_template(
+            str(check.get("message", "")).strip() or "Duplicate ORCIDs, please correct."
+        )
+        severity = self._severity_from_flag(str(check.get("severity", "hard")))
+        errors: List[ValidationError] = []
+
+        # citation_author: duplicates within the same citation_id
+        citation_rows = rows_cache.setdefault(
+            "citation_author", mmcif.get_category_rows("citation_author")
+        )
+        by_citation: Dict[str, Dict[str, List[ItemValue]]] = defaultdict(lambda: defaultdict(list))
+        orcid_item = item_name_for_category("citation_author", "identifier_ORCID")
+        citation_id_item = item_name_for_category("citation_author", "citation_id")
+        for row in citation_rows:
+            orcid_iv = row.get(orcid_item)
+            if not self._is_present(orcid_iv):
+                continue
+            cit_iv = row.get(citation_id_item)
+            citation_id = cit_iv.value.strip() if self._is_present(cit_iv) else ""
+            by_citation[citation_id][orcid_iv.value.strip()].append(orcid_iv)
+        for orcid_map in by_citation.values():
+            for group in orcid_map.values():
+                for iv in group if len(group) > 1 else []:
+                    errors.append(
+                        ValidationError(
+                            line=iv.line_num,
+                            item=orcid_item,
+                            message=message,
+                            severity=severity,  # type: ignore[arg-type]
+                            column=iv.global_column_index,
+                        )
+                    )
+
+        # audit_author / em_author_list: no duplicates at all
+        for category in ("audit_author", "em_author_list"):
+            item = item_name_for_category(category, "identifier_ORCID")
+            rows = rows_cache.setdefault(category, mmcif.get_category_rows(category))
+            buckets: Dict[str, List[ItemValue]] = defaultdict(list)
+            for row in rows:
+                iv = row.get(item)
+                if not self._is_present(iv):
+                    continue
+                buckets[iv.value.strip()].append(iv)
+            for group in buckets.values():
+                if len(group) < 2:
+                    continue
+                for iv in group:
+                    errors.append(
+                        ValidationError(
+                            line=iv.line_num,
+                            item=item,
+                            message=message,
+                            severity=severity,  # type: ignore[arg-type]
+                            column=iv.global_column_index,
+                        )
+                    )
+
+        # pdbx_contact_author: duplicates allowed only for the same person name
+        category = "pdbx_contact_author"
+        item = item_name_for_category(category, "identifier_ORCID")
+        last_item = item_name_for_category(category, "name_last")
+        first_item = item_name_for_category(category, "name_first")
+        rows = rows_cache.setdefault(category, mmcif.get_category_rows(category))
+        people: Dict[str, List[Tuple[str, str, ItemValue]]] = defaultdict(list)
+        for row in rows:
+            iv = row.get(item)
+            if not self._is_present(iv):
+                continue
+            last_iv = row.get(last_item)
+            first_iv = row.get(first_item)
+            last = last_iv.value.strip().lower() if self._is_present(last_iv) else ""
+            first = first_iv.value.strip().lower() if self._is_present(first_iv) else ""
+            people[iv.value.strip()].append((last, first, iv))
+        for entries in people.values():
+            if len(entries) < 2:
+                continue
+            first_person = entries[0]
+            if all(p[0] == first_person[0] and p[1] == first_person[1] for p in entries):
+                continue
+            for _, _, iv in entries:
+                errors.append(
+                    ValidationError(
+                        line=iv.line_num,
+                        item=item,
+                        message=message,
+                        severity=severity,  # type: ignore[arg-type]
+                        column=iv.global_column_index,
+                    )
+                )
+
         return errors
 
     def run(self, mmcif, dictionary=None, runtime_context: Optional[Dict[str, Any]] = None) -> List[ValidationError]:
@@ -1963,6 +2301,7 @@ class ImportedCrossChecksRuleGroup:
         errors.extend(self._run_pairwise(mmcif, rows_cache))
         errors.extend(self._run_pairwise_date_order(mmcif, rows_cache))
         errors.extend(self._run_uniqueness(mmcif, rows_cache, dictionary))
+        errors.extend(self._run_value_threshold(mmcif, rows_cache))
         errors.extend(self._run_linked(mmcif, rows_cache))
         errors.extend(self._run_conditional_required(mmcif, rows_cache))
         errors.extend(self._run_conditional_regex(mmcif, rows_cache))

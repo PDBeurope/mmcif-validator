@@ -1,0 +1,7 @@
+data_test_related_exp_doi_ok
+#
+_entry.id TEST_DOI_OK
+#
+_pdbx_related_exp_data_set.id 1
+_pdbx_related_exp_data_set.data_reference 10.15785/SBGRID/123
+#

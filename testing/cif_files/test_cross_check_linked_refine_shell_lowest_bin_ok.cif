@@ -1,0 +1,14 @@
+data_test_refine_shell_lowest_bin_ok
+#
+_entry.id TEST_REFINE_LOWEST_BIN_OK
+#
+_refine.entry_id TEST_REFINE_LOWEST_BIN_OK
+_refine.pdbx_refine_id 'X-RAY DIFFRACTION'
+_refine.ls_d_res_low 39.32
+_refine.ls_d_res_high 2.60
+#
+# Lowest bin starts at overall low but does not span to overall high.
+_refine_ls_shell.pdbx_refine_id 'X-RAY DIFFRACTION'
+_refine_ls_shell.d_res_low 39.32
+_refine_ls_shell.d_res_high 10.0
+#
